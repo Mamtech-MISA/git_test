@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML/CSS/JS Test App</title>
+    <!-- Load Tailwind CSS for utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom CSS for the container and font */
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease;
+        }
+
+        .card {
+            min-width: 300px;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#4f46e5',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="flex items-center justify-center h-screen bg-gray-50 transition-all">
+
+    <div id="appContainer"
+        class="card bg-white p-8 md:p-10 shadow-2xl rounded-2xl text-center border-t-4 border-primary">
+        <h1 class="text-3xl font-extrabold mb-4 text-gray-800">
+            Testing Environment
+        </h1>
+        <p class="text-lg text-gray-600 mb-6">
+            Click the button to see the JavaScript in action.
+        </p>
+
+        <!-- Display Area -->
+        <div class="bg-indigo-50 p-4 rounded-lg mb-6 shadow-inner">
+            <p id="counterDisplay" class="text-4xl font-mono font-bold text-primary">0</p>
+        </div>
+
+        <!-- Button -->
+        <button id="clickButton"
+            class="w-full bg-primary hover:bg-indigo-600 text-white font-semibold py-3 px-4 rounded-xl transition duration-300 shadow-lg transform hover:scale-[1.02] active:scale-[0.98]">
+            Increment Counter
+        </button>
+
+        <button id="resetButton"
+            class="mt-4 w-full bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded-xl transition duration-300 shadow-md transform hover:scale-[1.01] active:scale-[0.99]">
+            Reset
+        </button>
+
+        <p id="messageBox" class="text-sm mt-6 h-4 text-green-600 font-medium"></p>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+
+        let count = 0;
+        const clickButton = document.getElementById('clickButton');
+        const resetButton = document.getElementById('resetButton');
+        const counterDisplay = document.getElementById('counterDisplay');
+        const messageBox = document.getElementById('messageBox');
+        const bodyElement = document.body;
+
+        function updateDisplay() {
+            counterDisplay.textContent = count;
+            // Change body background on every 5th click
+            if (count % 5 === 0 && count > 0) {
+                bodyElement.classList.toggle('bg-gray-50');
+                bodyElement.classList.toggle('bg-indigo-100');
+            }
+        }
+
+        function handleIncrement() {
+            count += 1;
+            updateDisplay();
+            messageBox.textContent = `Counter updated to ${count}!`;
+            setTimeout(() => messageBox.textContent = '', 1500);
+        }
+
+        function handleReset() {
+            count = 0;
+            updateDisplay();
+            bodyElement.className = 'flex items-center justify-center h-screen bg-gray-50 transition-all';
+            messageBox.textContent = 'Counter reset.';
+            setTimeout(() => messageBox.textContent = '', 1500);
+        }
+
+        // Add event listeners on window load
+        window.onload = function () {
+            clickButton.addEventListener('click', handleIncrement);
+            resetButton.addEventListener('click', handleReset);
+            console.log("Test Application Initialized.");
+        };
+
+        // Initialize the display state
+        updateDisplay();
+
+    </script>
+</body>
+
+</html>
